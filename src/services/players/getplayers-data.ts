@@ -1,8 +1,11 @@
+import { HttpResponse } from "./../../models/http/http-responde-model";
 import { HttpResponse } from "../../models/http/http-responde-model";
 import { playerModel } from "../../models/players/player-model";
+import { statsPlayer } from "../../models/players/stats-model";
 import {
   deleteOnePlayer,
   findAllPlayers,
+  findAndModifyPlayer,
   findPlayerByid,
   insertPlayer,
 } from "../../Repositories/Players/get-players-repository";
@@ -50,6 +53,17 @@ export const deletePlayerService = async (id: number) => {
   let response = null;
   await deleteOnePlayer(id);
 
-  response = OK({ message: "deleted" });
+  response = await OK({ message: "deleted" });
+  return response;
+};
+
+export const updatePlayerService = async (
+  id: number,
+  statsPlayer: statsPlayer,
+) => {
+  const data = await findAndModifyPlayer(id, statsPlayer);
+
+  const response = await OK(data);
+
   return response;
 };

@@ -1,10 +1,12 @@
 import { HttpResponse } from "../models/http/http-responde-model";
+import { statsPlayer } from "../models/players/stats-model";
 import { badRequest } from "../utils/httpHelper";
 import {
   createPlayerService,
   deletePlayerService,
   getPlayerIdService,
   getPlayersDataService,
+  updatePlayerService,
 } from "./../services/players/getplayers-data";
 import { Request, Response } from "express";
 
@@ -43,4 +45,14 @@ export const deletePlayer = async (req: Request, res: Response) => {
   const deletedPlayer = await deletePlayerService(idPlayer);
 
   res.status(deletedPlayer.statusCode).json(deletedPlayer.body);
+};
+
+export const updatePlayer = async (req: Request, res: Response) => {
+  const idPlayer = Number(req.params.id);
+
+  const bodyPlayer: statsPlayer = req.body;
+
+  const updatedPlayer = await updatePlayerService(idPlayer, bodyPlayer);
+
+  res.status(updatedPlayer.statusCode).json(updatedPlayer.body);
 };
