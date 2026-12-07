@@ -1,4 +1,3 @@
-import { HttpResponse } from "./../../models/http/http-responde-model";
 import { HttpResponse } from "../../models/http/http-responde-model";
 import { playerModel } from "../../models/players/player-model";
 import { statsPlayer } from "../../models/players/stats-model";
@@ -51,9 +50,15 @@ export const createPlayerService = async (player: playerModel) => {
 
 export const deletePlayerService = async (id: number) => {
   let response = null;
-  await deleteOnePlayer(id);
 
-  response = await OK({ message: "deleted" });
+  const isDeleted = await deleteOnePlayer(id);
+
+  if (isDeleted) {
+    response = await OK({ message: "deleted" });
+  } else {
+    response = await badRequest();
+  }
+
   return response;
 };
 
